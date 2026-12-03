@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi ASAS 1 Matematika Kelas IV - Galaxy Edition</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Fredoka & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #090A0F;
+            color: #f8fafc;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Latar Belakang Galaxy & Animasi Bintang */
+        .galaxy-bg {
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+        .nebula {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: floatNebula 15s infinite alternate ease-in-out;
+        }
+        .nebula-1 {
+            width: 400px;
+            height: 400px;
+            background: #6d28d9;
+            top: -100px;
+            left: -100px;
+        }
+        .nebula-2 {
+            width: 500px;
+            height: 500px;
+            background: #2563eb;
+            bottom: -150px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+        .nebula-3 {
+            width: 300px;
+            height: 300px;
+            background: #db2777;
+            top: 40%;
+            left: 60%;
+            opacity: 0.25;
+            animation-delay: -10s;
+        }
+
+        @keyframes floatNebula {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 40px) scale(1.1); }
+        }
+
+        .star {
+            position: fixed;
+            background: white;
+            border-radius: 50%;
+            z-index: -1;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Glassmorphism Card */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6d28d9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6;
+        }
+
+        /* Animasi Roket Melayang */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen select-none">
+
+    <!-- Latar Belakang Galaxy -->
+    <div class="galaxy-bg"></div>
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="nebula nebula-3"></div>
+    <div id="stars-container"></div>
+
+    <!-- Header / Navigasi Atas -->
+    <header class="glass-panel sticky top-0 z-40 px-4 py-3 border-b border-purple-500/30">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-600 to-blue-500 flex items-center justify-center shadow-lg shadow-purple-500/30">
+                    <i class="fa-solid fa-rocket text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-lg sm:text-xl bg-clip-text text-transparent bg-gradient-to-r from-purple-300 via-pink-300 to-blue-300">
+                        ASAS 1 Matematika
+                    </h1>
+                    <p class="text-xs text-slate-400 hidden sm:block">Kelas IV • Tahun Ajaran 2026/2027</p>
+                </div>
+            </div>
+
+            <!-- Tombol Kontrol (Home, Petunjuk, Fullscreen) -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="goHome()" title="Kembali ke Beranda" class="p-2.5 sm:px-4 sm:py-2 rounded-xl bg-slate-800/80 hover:bg-purple-600/80 text-purple-200 hover:text-white border border-purple-500/30 transition-all flex items-center gap-2 shadow-md active:scale-95">
+                    <i class="fa-solid fa-house"></i>
+                    <span class="hidden md:inline text-sm font-medium">Beranda</span>
+                </button>
+                
+                <button onclick="toggleModal('guide-modal')" title="Petunjuk Pengerjaan" class="p-2.5 sm:px-4 sm:py-2 rounded-xl bg-slate-800/80 hover:bg-blue-600/80 text-blue-200 hover:text-white border border-blue-500/30 transition-all flex items-center gap-2 shadow-md active:scale-95">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span class="hidden md:inline text-sm font-medium">Petunjuk</span>
+                </button>
+
+                <button onclick="toggleFullscreen()" id="fullscreen-btn" title="Layar Penuh" class="p-2.5 sm:px-4 sm:py-2 rounded-xl bg-slate-800/80 hover:bg-pink-600/80 text-pink-200 hover:text-white border border-pink-500/30 transition-all flex items-center gap-2 shadow-md active:scale-95">
+                    <i class="fa-solid fa-expand" id="fullscreen-icon"></i>
+                    <span class="hidden md:inline text-sm font-medium">Layar Penuh</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+        
+        <!-- 1. LAYAR BERANDA (HOME SCREEN) -->
+        <section id="home-screen" class="max-w-3xl w-full glass-panel rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+            <div class="inline-block p-4 rounded-full bg-purple-500/20 border border-purple-400/30 mb-4 floating">
+                <i class="fa-solid fa-user-astronaut text-5xl sm:text-6xl text-purple-300"></i>
+            </div>
+            
+            <span class="block text-xs sm:text-sm font-semibold tracking-wider uppercase text-pink-400 mb-2">
+                Misi Antariksa Pengetahuan
+            </span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mb-4 leading-tight">
+                Simulasi ASAS 1 Matematika
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+                Selamat datang, Kadet! Uji kemampuan matematikamu menjelajahi galaksi bilangan cacah, pecahan, desimal, persen, dan pola bilangan sesuai kisi-kisi terbaru.
+            </p>
+
+            <!-- Info Kartu -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto mb-8">
+                <div class="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-3 sm:p-4">
+                    <i class="fa-solid fa-list-ol text-purple-400 text-xl mb-1"></i>
+                    <div class="font-display font-bold text-lg sm:text-xl text-white">30 Soal</div>
+                    <div class="text-xs text-slate-400">Pilihan Ganda</div>
+                </div>
+                <div class="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-3 sm:p-4">
+                    <i class="fa-solid fa-infinity text-blue-400 text-xl mb-1"></i>
+                    <div class="font-display font-bold text-lg sm:text-xl text-white">Tanpa Waktu</div>
+                    <div class="text-xs text-slate-400">Belajar Santai</div>
+                </div>
+                <div class="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-3 sm:p-4">
+                    <i class="fa-solid fa-lightbulb text-amber-400 text-xl mb-1"></i>
+                    <div class="font-display font-bold text-lg sm:text-xl text-white">Pembahasan</div>
+                    <div class="text-xs text-slate-400">Langsung Muncul</div>
+                </div>
+            </div>
+
+            <!-- Input Nama Siswa -->
+            <div class="max-w-md mx-auto mb-6">
+                <input type="text" id="student-name" placeholder="Ketik namamu di sini, Kadet..." class="w-full px-4 py-3.5 rounded-xl bg-slate-900/80 border border-purple-500/40 text-white placeholder-slate-400 focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-500/20 text-center font-medium">
+            </div>
+
+            <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-display font-bold text-lg shadow-lg shadow-purple-600/40 transition-all transform hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-3 mx-auto">
+                <span>Mulai Misi Sekarang</span>
+                <i class="fa-solid fa-shuttle-space"></i>
+            </button>
+        </section>
+
+        <!-- 2. LAYAR KUIS (QUIZ SCREEN) -->
+        <section id="quiz-screen" class="max-w-4xl w-full hidden">
+            <!-- Baris Info Atas Kuis -->
+            <div class="glass-panel rounded-2xl p-4 mb-4 flex flex-wrap justify-between items-center gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3.5 py-1.5 rounded-xl bg-purple-600/30 border border-purple-500/40 text-purple-200 font-display font-bold text-sm sm:text-base">
+                        Soal <span id="current-q-num">1</span> / 30
+                    </span>
+                    <span id="q-category" class="text-xs sm:text-sm text-blue-300 bg-blue-950/60 px-3 py-1.5 rounded-xl border border-blue-500/30">
+                        Elemen: Bilangan
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="text-xs sm:text-sm text-slate-300">
+                        Skor Sementara: <span id="live-score" class="font-bold text-emerald-400 text-base">0</span>
+                    </div>
+                    <button onclick="toggleModal('nav-modal')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm text-slate-200 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-grip"></i>
+                        <span>Daftar Soal</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-2.5 bg-slate-800/80 rounded-full overflow-hidden mb-5 border border-slate-700/50">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500 transition-all duration-500" style="width: 3.33%"></div>
+            </div>
+
+            <!-- Kartu Soal -->
+            <div class="glass-panel rounded-3xl p-5 sm:p-8 mb-5">
+                <!-- Stimulus / Teks / Gambar / Tabel Soal -->
+                <div id="question-stimulus" class="mb-4 text-slate-200 text-sm sm:text-base leading-relaxed"></div>
+                
+                <!-- Pertanyaan Utama -->
+                <h3 id="question-text" class="font-semibold text-base sm:text-lg text-white mb-6 leading-relaxed">
+                    Memuat pertanyaan...
+                </h3>
+
+                <!-- Pilihan Jawaban (A, B, C, D) -->
+                <div id="options-container" class="space-y-3">
+                    <!-- Opsi di-generate lewat JS -->
+                </div>
+
+                <!-- Kotak Umpan Balik (Benar / Salah) & Pembahasan -->
+                <div id="feedback-box" class="hidden mt-6 rounded-2xl p-5 border transition-all duration-300">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div id="feedback-icon" class="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold"></div>
+                        <h4 id="feedback-title" class="font-display font-bold text-lg"></h4>
+                    </div>
+                    <div class="bg-slate-900/70 rounded-xl p-4 mt-3 border border-slate-700/60">
+                        <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-book-open"></i> Pembahasan:
+                        </div>
+                        <p id="explanation-text" class="text-slate-200 text-sm sm:text-base leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigasi Bawah -->
+            <div class="flex justify-between items-center gap-4">
+                <button id="prev-btn" onclick="prevQuestion()" class="px-5 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-white font-medium border border-slate-600 transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Sebelumnya</span>
+                </button>
+
+                <button id="next-btn" onclick="nextQuestion()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-semibold shadow-lg shadow-purple-600/30 transition flex items-center gap-2">
+                    <span id="next-btn-text">Selanjutnya</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. LAYAR HASIL AKHIR (RESULT SCREEN) -->
+        <section id="result-screen" class="max-w-2xl w-full glass-panel rounded-3xl p-6 sm:p-10 text-center hidden">
+            <div class="inline-block p-4 rounded-full bg-amber-500/20 border border-amber-400/40 mb-4 floating">
+                <i class="fa-solid fa-trophy text-5xl text-amber-400"></i>
+            </div>
+
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-2">
+                Misi Selesai!
+            </h2>
+            <p class="text-purple-300 font-medium text-lg mb-6" id="result-student-name">Kadet Antariksa</p>
+
+            <!-- Lingkaran Skor -->
+            <div class="w-40 h-40 mx-auto rounded-full bg-gradient-to-tr from-purple-600/30 to-blue-600/30 border-4 border-purple-400 flex flex-col items-center justify-center mb-6 shadow-xl shadow-purple-500/20">
+                <span class="text-xs uppercase tracking-wider text-slate-300">Nilai Akhir</span>
+                <span id="final-score" class="font-display text-5xl font-bold text-white">100</span>
+            </div>
+
+            <p id="result-message" class="text-slate-300 text-sm sm:text-base mb-8 max-w-md mx-auto">
+                Luar biasa! Kamu telah menaklukkan seluruh tantangan matematika di galaksi ini!
+            </p>
+
+            <!-- Rincian Benar & Salah -->
+            <div class="grid grid-cols-2 gap-4 max-w-md mx-auto mb-8">
+                <div class="bg-emerald-950/50 border border-emerald-500/40 rounded-2xl p-4">
+                    <div class="text-emerald-400 text-2xl font-display font-bold" id="total-correct">0</div>
+                    <div class="text-xs text-emerald-200 mt-1"><i class="fa-solid fa-circle-check mr-1"></i> Jawaban Benar</div>
+                </div>
+                <div class="bg-rose-950/50 border border-rose-500/40 rounded-2xl p-4">
+                    <div class="text-rose-400 text-2xl font-display font-bold" id="total-wrong">0</div>
+                    <div class="text-xs text-rose-200 mt-1"><i class="fa-solid fa-circle-xmark mr-1"></i> Jawaban Salah</div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                <button onclick="reviewQuiz()" class="px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold border border-slate-600 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Lihat Pembahasan</span>
+                </button>
+                <button onclick="restartQuiz()" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-semibold shadow-lg shadow-purple-600/30 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>Ulangi Simulasi</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL PETUNJUK PENGERJAAN -->
+    <div id="guide-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="glass-panel max-w-lg w-full rounded-3xl p-6 sm:p-8 border border-blue-500/40 relative animate-fade-in">
+            <button onclick="toggleModal('guide-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-blue-600/30 border border-blue-400/40 flex items-center justify-center text-blue-300">
+                    <i class="fa-solid fa-circle-info text-xl"></i>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-white">Petunjuk Simulasi</h3>
+            </div>
+
+            <ul class="space-y-3 text-slate-300 text-sm sm:text-base mb-6">
+                <li class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-purple-600/40 text-purple-200 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
+                    <span>Aplikasi ini berisi <strong>30 soal Pilihan Ganda</strong> yang disusun sesuai Kisi-Kisi ASAS 1 Matematika Kelas IV.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-purple-600/40 text-purple-200 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
+                    <span><strong>Tidak ada batasan waktu (timer)</strong>. Bacalah setiap teks, tabel, dan gambar dengan teliti sebelum memilih jawaban.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-purple-600/40 text-purple-200 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
+                    <span>Setelah mengklik salah satu pilihan (A, B, C, atau D), status <strong>Benar / Salah</strong> beserta <strong>Pembahasan</strong> akan langsung muncul di bawah soal.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-purple-600/40 text-purple-200 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">4</span>
+                    <span>Gunakan ikon <strong>Beranda (Home)</strong> di pojok kanan atas untuk kembali ke layar awal, atau ikon <strong>Layar Penuh (Fullscreen)</strong> agar tampilan lebih luas.</span>
+                </li>
+            </ul>
+
+            <button onclick="toggleModal('guide-modal')" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold transition">
+                Saya Mengerti
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL NAVIGASI NOMOR SOAL -->
+    <div id="nav-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="glass-panel max-w-lg w-full rounded-3xl p-6 border border-purple-500/40 relative">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-display text-xl font-bold text-white">Navigasi Nomor Soal</h3>
+                <button onclick="toggleModal('nav-modal')" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="flex gap-4 text-xs text-slate-300 mb-4">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Benar</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> Salah</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-700 inline-block"></span> Belum Dijawab</span>
+            </div>
+
+            <div id="nav-grid" class="grid grid-cols-5 sm:grid-cols-6 gap-2.5 max-h-72 overflow-y-auto p-1">
+                <!-- Tombol nomor di-generate lewat JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI KELUAR KE BERANDA -->
+    <div id="home-confirm-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="glass-panel max-w-md w-full rounded-3xl p-6 text-center border border-amber-500/40">
+            <div class="w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto mb-3 text-2xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Kembali ke Beranda?</h3>
+            <p class="text-slate-300 text-sm mb-6">Progres pengerjaan kuis saat ini akan diatur ulang jika kamu kembali ke beranda.</p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="toggleModal('home-confirm-modal')" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">
+                    Batal
+                </button>
+                <button onclick="confirmGoHome()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold transition">
+                    Ya, Kembali
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT APLIKASI & BANK SOAL (30 SOAL SESUAI KISI-KISI) -->
+    <script>
+        // 1. Membuat Bintang Latar Belakang Galaxy
+        function createStars() {
+            const container = document.getElementById('stars-container');
+            const starCount = 80;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+                container.appendChild(star);
+            }
+        }
+        createStars();
+
+        // 2. Database 30 Soal Sesuai Kisi-Kisi ASAS 1 Matematika Kelas IV
+        const questions = [
+            // Soal 1: Membaca ketinggian gunung (C1)
+            {
+                no: 1,
+                elemen: "Bilangan • Bilangan Cacah s.d. 10.000",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p class="font-semibold text-purple-300 mb-1"><i class="fa-solid fa-mountain mr-1"></i> Ketinggian Gunung di Indonesia</p>
+                    <p>Indonesia memiliki banyak gunung tinggi yang indah. Di antaranya adalah Gunung Semeru dengan ketinggian <strong>3.676 mdpl</strong>, Gunung Slamet setinggi <strong>3.428 mdpl</strong>, dan Gunung Ciremai setinggi <strong>3.078 mdpl</strong>.</p>
+                </div>`,
+                question: "Berdasarkan teks di atas, cara membaca bilangan ketinggian Gunung Ciremai yang benar adalah ....",
+                options: [
+                    "Tiga ribu tujuh puluh delapan",
+                    "Tiga ribu tujuh ratus delapan",
+                    "Tiga puluh ribu tujuh puluh delapan",
+                    "Tiga ribu tujuh ratus delapan puluh"
+                ],
+                answer: 0,
+                explanation: "Bilangan 3.078 terdiri dari angka 3 pada nilai tempat ribuan (tiga ribu), 0 pada ratusan, 7 pada puluhan (tujuh puluh), dan 8 pada satuan (delapan). Jadi dibaca: <strong>tiga ribu tujuh puluh delapan</strong>."
+            },
+            // Soal 2: Menulis bilangan kedalaman lautan (C1)
+            {
+                no: 2,
+                elemen: "Bilangan • Bilangan Cacah s.d. 10.000",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p class="font-semibold text-blue-300 mb-1"><i class="fa-solid fa-water mr-1"></i> Eksplorasi Palung Laut</p>
+                    <p>Sebuah kapal selam penelitian melakukan ekspedisi di lautan dalam. Alat sonar mencatat kedalaman laut di titik penyelaman tersebut mencapai <strong>tujuh ribu empat ratus sembilan meter</strong> di bawah permukaan laut.</p>
+                </div>`,
+                question: "Lambang bilangan yang tepat untuk menunjukkan kedalaman laut pada teks tersebut adalah ....",
+                options: [
+                    "7.490",
+                    "7.409",
+                    "7.049",
+                    "7.904"
+                ],
+                answer: 1,
+                explanation: "Tujuh ribu = 7.000, empat ratus = 400, puluhan tidak ada = 0, dan sembilan = 9. Jika digabungkan menjadi <strong>7.409</strong>."
+            },
+            // Soal 3: Mengkategorikan nilai tempat dari teks jual beli (C2)
+            {
+                no: 3,
+                elemen: "Bilangan • Nilai Tempat",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p class="font-semibold text-emerald-300 mb-1"><i class="fa-solid fa-store mr-1"></i> Koperasi Sekolah</p>
+                    <p>Ibu Rina membeli perlengkapan alat tulis di koperasi sekolah. Pada struk belanja tertera total harga buku tulis sebesar <strong>Rp8.540</strong>.</p>
+                </div>`,
+                question: "Pada bilangan 8.540, angka yang menempati nilai tempat ratusan dan puluhan secara berturut-turut adalah ....",
+                options: [
+                    "8 dan 5",
+                    "5 dan 0",
+                    "5 dan 4",
+                    "4 dan 0"
+                ],
+                answer: 2,
+                explanation: "Pada bilangan 8.540: angka 8 = ribuan, angka <strong>5 = ratusan</strong>, angka <strong>4 = puluhan</strong>, dan angka 0 = satuan."
+            },
+            // Soal 4: Mengurutkan hasil panen selama 5 tahun dari terendah (C3)
+            {
+                no: 4,
+                elemen: "Bilangan • Membandingkan & Mengurutkan",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80 overflow-x-auto">
+                    <p class="font-semibold text-amber-300 mb-2">Tabel Hasil Panen Jagung Desa Sukamaju (dalam kg)</p>
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-600 text-slate-300">
+                                <th class="py-1.5 px-3">Tahun</th>
+                                <th class="py-1.5 px-3">2021</th>
+                                <th class="py-1.5 px-3">2022</th>
+                                <th class="py-1.5 px-3">2023</th>
+                                <th class="py-1.5 px-3">2024</th>
+                                <th class="py-1.5 px-3">2025</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="text-white font-medium">
+                                <td class="py-1.5 px-3 text-slate-400">Hasil (kg)</td>
+                                <td class="py-1.5 px-3">4.520</td>
+                                <td class="py-1.5 px-3">4.250</td>
+                                <td class="py-1.5 px-3">4.810</td>
+                                <td class="py-1.5 px-3">4.190</td>
+                                <td class="py-1.5 px-3">4.505</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>`,
+                question: "Urutan hasil panen jagung dari yang paling rendah ke paling tinggi adalah ....",
+                options: [
+                    "4.190 ; 4.250 ; 4.505 ; 4.520 ; 4.810",
+                    "4.190 ; 4.250 ; 4.520 ; 4.505 ; 4.810",
+                    "4.250 ; 4.190 ; 4.505 ; 4.520 ; 4.810",
+                    "4.810 ; 4.520 ; 4.505 ; 4.250 ; 4.190"
+                ],
+                answer: 0,
+                explanation: "Semua bilangan memiliki ribuan 4. Kita bandingkan ratusannya: 190 < 250 < 505 < 520 < 810. Jadi urutannya: <strong>4.190 ; 4.250 ; 4.505 ; 4.520 ; 4.810</strong>."
+            },
+            // Soal 5: Dekomposisi nilai uang (C2)
+            {
+                no: 5,
+                elemen: "Bilangan • Komposisi & Dekomposisi",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p>Ayah memberikan uang saku mingguan kepada Bima sebesar <strong>Rp9.650</strong> untuk ditabung dan dibelanjakan di sekolah.</p>
+                </div>`,
+                question: "Bentuk dekomposisi (uraian) yang tepat dari bilangan 9.650 adalah ....",
+                options: [
+                    "9 ribuan + 6 ratusan + 5 satuan",
+                    "9 ribuan + 6 ratusan + 5 puluhan + 0 satuan",
+                    "9 ribuan + 5 ratusan + 6 puluhan + 0 satuan",
+                    "900 + 600 + 50 + 0"
+                ],
+                answer: 1,
+                explanation: "9.650 diuraikan berdasarkan nilai tempatnya menjadi: 9.000 + 600 + 50 + 0 atau <strong>9 ribuan + 6 ratusan + 5 puluhan + 0 satuan</strong>."
+            },
+            // Soal 6: Infografis daftar menu, penjumlahan & pengurangan (C3)
+            {
+                no: 6,
+                elemen: "Bilangan • Penjumlahan & Pengurangan",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p class="font-semibold text-pink-300 mb-2"><i class="fa-solid fa-utensils mr-1"></i> Daftar Menu Kantin Bintang</p>
+                    <div class="grid grid-cols-2 gap-2 text-sm">
+                        <div class="bg-slate-800/80 p-2.5 rounded-lg flex justify-between"><span>🍜 Mie Ayam</span><span class="font-bold text-amber-300">Rp4.500</span></div>
+                        <div class="bg-slate-800/80 p-2.5 rounded-lg flex justify-between"><span>🍛 Nasi Goreng</span><span class="font-bold text-amber-300">Rp5.000</span></div>
+                        <div class="bg-slate-800/80 p-2.5 rounded-lg flex justify-between"><span>🧃 Es Jeruk</span><span class="font-bold text-amber-300">Rp2.000</span></div>
+                        <div class="bg-slate-800/80 p-2.5 rounded-lg flex justify-between"><span>🍩 Donat Cokelat</span><span class="font-bold text-amber-300">Rp1.500</span></div>
+                    </div>
+                </div>`,
+                question: "Siti memesan 1 porsi Mie Ayam, 1 gelas Es Jeruk, dan 1 Donat Cokelat. Total uang yang harus dibayarkan Siti adalah ....",
+                options: [
+                    "Rp7.500",
+                    "Rp8.000",
+                    "Rp8.500",
+                    "Rp9.000"
+                ],
+                answer: 1,
+                explanation: "Total pembayaran = Harga Mie Ayam + Es Jeruk + Donat = Rp4.500 + Rp2.000 + Rp1.500 = <strong>Rp8.000</strong>."
+            },
+            // Soal 7: Perkalian dan pembagian kemasan air mineral (C2)
+            {
+                no: 7,
+                elemen: "Bilangan • Perkalian & Pembagian",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p>Untuk kegiatan kerja bakti di lingkungan RW, panitia membeli <strong>14 dus</strong> air mineral kemasan gelas. Setiap dus berisi tepat <strong>24 gelas</strong> air mineral.</p>
+                </div>`,
+                question: "Jumlah seluruh gelas air mineral yang dibeli panitia adalah ....",
+                options: [
+                    "326 gelas",
+                    "336 gelas",
+                    "346 gelas",
+                    "38 gelas"
+                ],
+                answer: 1,
+                explanation: "Jumlah seluruh gelas = 14 dus × 24 gelas = (10 × 24) + (4 × 24) = 240 + 96 = <strong>336 gelas</strong>."
+            },
+            // Soal 8: Faktor dan kelipatan (kelipatan 7 antara 17 dan 50) (C3)
+            {
+                no: 8,
+                elemen: "Bilangan • Faktor & Kelipatan",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p>Diberikan bilangan dasar <strong>7</strong>. Dalam permainan kartu angka, Edo diminta mencari kelipatan dari bilangan 7 yang bernilai <strong>lebih dari 17 dan kurang dari 50</strong>.</p>
+                </div>`,
+                question: "Himpunan bilangan kelipatan 7 yang tepat sesuai syarat tersebut adalah ....",
+                options: [
+                    "14, 21, 28, 35, 42, 49",
+                    "21, 28, 35, 42",
+                    "21, 28, 35, 42, 49",
+                    "21, 27, 35, 42, 49"
+                ],
+                answer: 2,
+                explanation: "Kelipatan 7 adalah: 7, 14, 21, 28, 35, 42, 49, 56, ... Yang lebih dari 17 dan kurang dari 50 adalah <strong>21, 28, 35, 42, 49</strong>."
+            },
+            // Soal 9: Gambar pecahan (C1)
+            {
+                no: 9,
+                elemen: "Bilangan • Pecahan",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80 flex flex-col items-center">
+                    <p class="mb-3 text-sm text-slate-300">Perhatikan gambar lingkaran yang dibagi menjadi beberapa bagian sama besar berikut:</p>
+                    <svg width="140" height="140" viewBox="0 0 100 100" class="drop-shadow-lg">
+                        <!-- Lingkaran penuh 8 bagian, 3 diarsir ungu -->
+                        <circle cx="50" cy="50" r="45" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+                        <!-- Bagian 1 (0-45 deg) -->
+                        <path d="M50,50 L50,5 A45,45 0 0,1 81.8,18.2 Z" fill="#8b5cf6" stroke="#94a3b8" stroke-width="1.5"/>
+                        <!-- Bagian 2 (45-90 deg) -->
+                        <path d="M50,50 L81.8,18.2 A45,45 0 0,1 95,50 Z" fill="#8b5cf6" stroke="#94a3b8" stroke-width="1.5"/>
+                        <!-- Bagian 3 (90-135 deg) -->
+                        <path d="M50,50 L95,50 A45,45 0 0,1 81.8,81.8 Z" fill="#8b5cf6" stroke="#94a3b8" stroke-width="1.5"/>
+                        <!-- Garis pembagi lainnya -->
+                        <line x1="50" y1="50" x2="50" y2="95" stroke="#94a3b8" stroke-width="1.5"/>
+                        <line x1="50" y1="50" x2="18.2" y2="81.8" stroke="#94a3b8" stroke-width="1.5"/>
+                        <line x1="50" y1="50" x2="5" y2="50" stroke="#94a3b8" stroke-width="1.5"/>
+                        <line x1="50" y1="50" x2="18.2" y2="18.2" stroke="#94a3b8" stroke-width="1.5"/>
+                    </svg>
+                </div>`,
+                question: "Nilai pecahan yang ditunjukkan oleh daerah yang berwarna ungu pada gambar di atas adalah ....",
+                options: [
+                    "3/5",
+                    "5/8",
+                    "3/8",
+                    "8/3"
+                ],
+                answer: 2,
+                explanation: "Lingkaran dibagi menjadi 8 bagian sama besar (penyebut = 8), dan terdapat 3 bagian yang diarsir warna ungu (pembilang = 3). Jadi nilai pecahannya adalah <strong>3/8</strong>."
+            },
+            // Soal 10: Mengurutkan 5 pecahan berpembilang 1 dari terkecil ke terbesar (C3)
+            {
+                no: 10,
+                elemen: "Bilangan • Membandingkan & Mengurutkan Pecahan",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80 text-center">
+                    <p class="text-sm text-slate-300 mb-2">Perhatikan lima kartu pecahan berikut:</p>
+                    <div class="flex justify-center gap-2 sm:gap-4 font-display font-bold text-lg text-purple-300">
+                        <span class="px-3 py-1 bg-slate-800 rounded-lg border border-purple-500/40">1/4</span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-lg border border-purple-500/40">1/9</span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-lg border border-purple-500/40">1/2</span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-lg border border-purple-500/40">1/7</span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-lg border border-purple-500/40">1/5</span>
+                    </div>
+                </div>`,
+                question: "Urutan pecahan di atas dari yang nilainya paling kecil ke paling besar adalah ....",
+                options: [
+                    "1/2 , 1/4 , 1/5 , 1/7 , 1/9",
+                    "1/9 , 1/7 , 1/5 , 1/4 , 1/2",
+                    "1/9 , 1/5 , 1/7 , 1/4 , 1/2",
+                    "1/2 , 1/5 , 1/4 , 1/7 , 1/9"
+                ],
+                answer: 1,
+                explanation: "Untuk pecahan dengan pembilang sama (pembilang 1), <strong>semakin besar penyebutnya, semakin kecil nilai pecahannya</strong>. Jadi urutan dari terkecil adalah: <strong>1/9 , 1/7 , 1/5 , 1/4 , 1/2</strong>."
+            },
+            // Soal 11: Pecahan persepuluhan ke desimal (C1)
+            {
+                no: 11,
+                elemen: "Bilangan • Pecahan Desimal & Persen",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p>Dalam pelajaran olahraga, Lani berhasil melompat sejauh <strong>7/10 meter</strong> pada lompatan pertamanya.</p>
+                </div>`,
+                question: "Bentuk bilangan desimal yang senilai dengan jarak lompatan Lani (7/10) adalah ....",
+                options: [
+                    "0,07",
+                    "0,7",
+                    "7,0",
+                    "7,10"
+                ],
+                answer: 1,
+                explanation: "Pecahan persepuluhan memiliki 1 angka di belakang koma. Maka 7/10 = <strong>0,7</strong>."
+            },
+            // Soal 12: Pecahan desimal ke perseratusan (C2)
+            {
+                no: 12,
+                elemen: "Bilangan • Pecahan Desimal & Persen",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p>Sebuah botol berisi cairan vitamin sebanyak <strong>0,45 liter</strong>.</p>
+                </div>`,
+                question: "Pecahan biasa perseratusan yang senilai dengan bilangan desimal 0,45 adalah ....",
+                options: [
+                    "45/10",
+                    "4/50",
+                    "45/100",
+                    "5/40"
+                ],
+                answer: 2,
+                explanation: "Bilangan 0,45 memiliki dua angka di belakang koma, yang artinya perseratusan. Jadi 0,45 = <strong>45/100</strong>."
+            },
+            // Soal 13: Belanja pecahan biasa yang senilai (C2)
+            {
+                no: 13,
+                elemen: "Bilangan • Pecahan Senilai",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p>Ibu pergi ke pasar membeli beberapa bahan kue dengan catatan berat sebagai berikut:</p>
+                    <ul class="list-disc list-inside mt-2 space-y-1 text-slate-300">
+                        <li>Tepung terigu = <strong>1/2 kg</strong></li>
+                        <li>Gula pasir = <strong>3/4 kg</strong></li>
+                        <li>Mentega = <strong>2/4 kg</strong></li>
+                        <li>Cokelat bubuk = <strong>1/4 kg</strong></li>
+                    </ul>
+                </div>`,
+                question: "Jenis belanjaan Ibu yang memiliki berat pecahan yang sama (senilai) adalah ....",
+                options: [
+                    "Tepung terigu dan Gula pasir",
+                    "Tepung terigu dan Mentega",
+                    "Gula pasir dan Mentega",
+                    "Mentega dan Cokelat bubuk"
+                ],
+                answer: 1,
+                explanation: "Pecahan 2/4 jika pembilang dan penyebutnya sama-sama dibagi 2 akan menjadi 1/2. Jadi <strong>Tepung terigu (1/2 kg) dan Mentega (2/4 kg)</strong> memiliki nilai yang sama."
+            },
+            // Soal 14: Tabel desimal & persen, menyimpulkan nilai terbesar (C2)
+            {
+                no: 14,
+                elemen: "Bilangan • Pecahan Desimal & Persen",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80 overflow-x-auto">
+                    <p class="font-semibold text-blue-300 mb-2">Tabel Data Keterisian Baterai Tablet Siswa</p>
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-600 text-slate-300">
+                                <th class="py-1.5 px-3">Nama Siswa</th>
+                                <th class="py-1.5 px-3">Andi</th>
+                                <th class="py-1.5 px-3">Budi</th>
+                                <th class="py-1.5 px-3">Citra</th>
+                                <th class="py-1.5 px-3">Dina</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="text-white font-medium">
+                                <td class="py-1.5 px-3 text-slate-400">Kapasitas</td>
+                                <td class="py-1.5 px-3">0,6</td>
+                                <td class="py-1.5 px-3">65%</td>
+                                <td class="py-1.5 px-3">0,58</td>
+                                <td class="py-1.5 px-3">45%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>`,
+                question: "Berdasarkan tabel di atas, baterai tablet milik siapa yang memiliki kapasitas paling besar?",
+                options: [
+                    "Andi (0,6)",
+                    "Budi (65%)",
+                    "Citra (0,58)",
+                    "Dina (45%)"
+                ],
+                answer: 1,
+                explanation: "Ubah semua ke bentuk persen: Andi = 0,6 = 60%; Budi = 65%; Citra = 0,58 = 58%; Dina = 45%. Nilai terbesar adalah <strong>65% milik Budi</strong>."
+            },
+            // Soal 15: Membandingkan pecahan biasa, desimal persepuluhan & perseratusan (C2)
+            {
+                no: 15,
+                elemen: "Bilangan • Pecahan Desimal & Persen",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p>Tiga orang pelari menempuh jarak lintasan yang berbeda saat latihan pagi: Raka menempuh <strong>3/4 km</strong>, Gilang menempuh <strong>0,8 km</strong>, dan Farhan menempuh <strong>0,72 km</strong>.</p>
+                </div>`,
+                question: "Pernyataan perbandingan jarak tempuh yang benar sesuai cerita di atas adalah ....",
+                options: [
+                    "Jarak tempuh Raka lebih jauh daripada Gilang",
+                    "Jarak tempuh Farhan paling jauh di antara ketiganya",
+                    "Jarak tempuh Gilang lebih jauh daripada Raka",
+                    "Jarak tempuh Raka sama dengan Farhan"
+                ],
+                answer: 2,
+                explanation: "Ubah ke desimal perseratusan: Raka = 3/4 = 0,75 km; Gilang = 0,8 = 0,80 km; Farhan = 0,72 km. Karena 0,80 > 0,75 > 0,72, maka <strong>jarak tempuh Gilang (0,80 km) lebih jauh daripada Raka (0,75 km)</strong>."
+            },
+            // Soal 16: Pola gambar membesar (C3)
+            {
+                no: 16,
+                elemen: "Aljabar • Pola Gambar",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p class="text-sm text-slate-300 mb-3">Perhatikan susunan pola bintang berikut ini:</p>
+                    <div class="flex flex-wrap items-center justify-around gap-4 text-center">
+                        <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
+                            <div class="text-amber-400 text-lg">⭐</div>
+                            <div class="text-xs text-slate-400 mt-1">Pola 1 (1)</div>
+                        </div>
+                        <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
+                            <div class="text-amber-400 text-lg">⭐⭐<br>⭐⭐</div>
+                            <div class="text-xs text-slate-400 mt-1">Pola 2 (4)</div>
+                        </div>
+                        <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
+                            <div class="text-amber-400 text-lg">⭐⭐⭐<br>⭐⭐⭐<br>⭐⭐⭐</div>
+                            <div class="text-xs text-slate-400 mt-1">Pola 3 (9)</div>
+                        </div>
+                        <div class="bg-slate-800 p-3 rounded-xl border border-purple-500/50">
+                            <div class="text-purple-300 font-display font-bold text-2xl py-2">?</div>
+                            <div class="text-xs text-purple-300 mt-1">Pola 4</div>
+                        </div>
+                    </div>
+                </div>`,
+                question: "Banyak bintang pada Pola ke-4 sesuai susunan gambar di atas adalah ....",
+                options: [
+                    "12 bintang",
+                    "14 bintang",
+                    "16 bintang",
+                    "20 bintang"
+                ],
+                answer: 2,
+                explanation: "Pola 1 = 1×1 = 1 bintang; Pola 2 = 2×2 = 4 bintang; Pola 3 = 3×3 = 9 bintang. Maka Pola 4 berbentuk persegi 4×4 = <strong>16 bintang</strong>."
+            },
+            // Soal 17: Tabel pola gambar dan pasangan pola selanjutnya (C1)
+            {
+                no: 17,
+                elemen: "Aljabar • Pola Gambar",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p class="text-sm text-slate-300 mb-2">Perhatikan barisan pola bangun datar berikut:</p>
+                    <div class="bg-slate-800 p-3 rounded-xl text-center text-xl tracking-widest">
+                        🔴 🔺 🟦 🔴 🔺 🟦 🔴 🔺 <span class="px-2 py-0.5 bg-purple-600/40 border border-purple-400 rounded text-base">...</span>
+                    </div>
+                </div>`,
+                question: "Gambar yang tepat untuk melengkapi urutan pola di atas adalah ....",
+                options: [
+                    "🔴 (Lingkaran Merah)",
+                    "🔺 (Segitiga Merah)",
+                    "🟦 (Persegi Biru)",
+                    "⭐ (Bintang Kuning)"
+                ],
+                answer: 2,
+                explanation: "Pola berulang setiap 3 gambar: Lingkaran Merah (🔴) - Segitiga Merah (🔺) - Persegi Biru (🟦). Setelah 🔴 dan 🔺, gambar selanjutnya adalah <strong>🟦 (Persegi Biru)</strong>."
+            },
+            // Soal 18: Pola bilangan selanjutnya (C1)
+            {
+                no: 18,
+                elemen: "Aljabar • Pola Bilangan",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80 text-center">
+                    <p class="text-sm text-slate-300 mb-2">Perhatikan barisan bilangan berikut:</p>
+                    <div class="font-display text-xl sm:text-2xl font-bold text-amber-300 tracking-wider">
+                        12 , 19 , 26 , 33 , 40 , <span class="text-purple-400 underline">...</span>
+                    </div>
+                </div>`,
+                question: "Bilangan yang tepat untuk mengisi titik-titik pada pola di atas adalah ....",
+                options: [
+                    "45",
+                    "46",
+                    "47",
+                    "48"
+                ],
+                answer: 2,
+                explanation: "Aturan pola bilangan tersebut adalah <strong>ditambah 7</strong> setiap langkahnya (12+7=19, 19+7=26, 26+7=33, 33+7=40). Maka bilangan berikutnya adalah 40 + 7 = <strong>47</strong>."
+            },
+            // Soal 19: Pola bilangan membesar penyusunan kursi baris ke-7 (C2)
+            {
+                no: 19,
+                elemen: "Aljabar • Pola Bilangan Membesar",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p>Di dalam aula sekolah, kursi disusun rapi membentuk pola membesar. Pada baris pertama terdapat <strong>10 kursi</strong>, baris kedua terdapat <strong>14 kursi</strong>, dan baris ketiga terdapat <strong>18 kursi</strong>.</p>
+                </div>`,
+                question: "Jika penambahan kursi tiap baris selalu tetap, perkiraan jumlah kursi pada baris ketujuh adalah ....",
+                options: [
+                    "30 kursi",
+                    "34 kursi",
+                    "38 kursi",
+                    "42 kursi"
+                ],
+                answer: 1,
+                explanation: "Pola bertambah 4 kursi setiap baris: Baris 1 = 10, Baris 2 = 14, Baris 3 = 18, Baris 4 = 22, Baris 5 = 26, Baris 6 = 30, Baris 7 = <strong>34 kursi</strong>."
+            },
+            // Soal 20: Pola bilangan mengecil penyusunan buku rak tingkat ke-5 (C2)
+            {
+                no: 20,
+                elemen: "Aljabar • Pola Bilangan Mengecil",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p>Perpustakaan sekolah memiliki rak buku bertingkat 5. Buku disusun dengan pola mengecil dari tingkat bawah ke atas. Tingkat pertama (paling bawah) berisi <strong>45 buku</strong>, tingkat kedua berisi <strong>39 buku</strong>, dan tingkat ketiga berisi <strong>33 buku</strong>.</p>
+                </div>`,
+                question: "Perkiraan jumlah buku pada rak tingkat kelima adalah ....",
+                options: [
+                    "27 buku",
+                    "24 buku",
+                    "21 buku",
+                    "15 buku"
+                ],
+                answer: 2,
+                explanation: "Pola berkurang 6 buku setiap naik tingkat: Tingkat 1 = 45, Tingkat 2 = 39, Tingkat 3 = 33, Tingkat 4 = 27, Tingkat 5 = <strong>21 buku</strong>."
+            },
+            // Soal 21: Simbol pembanding dua bilangan cacah empat angka (C1)
+            {
+                no: 21,
+                elemen: "Bilangan • Membandingkan Bilangan",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80 text-center">
+                    <p class="text-sm text-slate-300 mb-2">Bandingkan kedua bilangan berikut:</p>
+                    <div class="font-display text-2xl font-bold text-white flex justify-center items-center gap-4">
+                        <span class="px-4 py-2 bg-slate-800 rounded-xl">6.485</span>
+                        <span class="px-3 py-1 bg-purple-600/40 border border-purple-400 rounded-lg text-purple-300">...</span>
+                        <span class="px-4 py-2 bg-slate-800 rounded-xl">6.458</span>
+                    </div>
+                </div>`,
+                question: "Simbol pembanding yang tepat untuk mengisi titik-titik di antara kedua bilangan tersebut adalah ....",
+                options: [
+                    "<",
+                    ">",
+                    "=",
+                    "≤"
+                ],
+                answer: 1,
+                explanation: "Angka ribuan (6) dan ratusan (4) sama. Pada nilai tempat puluhan, 8 lebih besar dari 5 (80 > 50). Maka 6.485 lebih besar dari 6.458, simbolnya adalah <strong>></strong>."
+            },
+            // Soal 22: Menghitung sisa uang belanjaan (C2)
+            {
+                no: 22,
+                elemen: "Bilangan • Penjumlahan & Pengurangan",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p>Nadia membawa uang sebesar <strong>Rp10.000</strong> ke toko alat tulis. Ia membeli sebuah buku gambar seharga <strong>Rp4.500</strong> dan sebuah pensil warna seharga <strong>Rp3.250</strong>.</p>
+                </div>`,
+                question: "Sisa uang kembalian yang diterima Nadia adalah ....",
+                options: [
+                    "Rp2.250",
+                    "Rp2.750",
+                    "Rp3.250",
+                    "Rp7.750"
+                ],
+                answer: 0,
+                explanation: "Total belanja = Rp4.500 + Rp3.250 = Rp7.750. Sisa uang = Rp10.000 - Rp7.750 = <strong>Rp2.250</strong>."
+            },
+            // Soal 23: Hasil panen pembagian (C2)
+            {
+                no: 23,
+                elemen: "Bilangan • Perkalian & Pembagian",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p>Pak Tani memanen sebanyak <strong>360 buah jeruk</strong> dari kebunnya. Seluruh jeruk tersebut akan dimasukkan ke dalam <strong>8 keranjang</strong> dengan jumlah yang sama banyak.</p>
+                </div>`,
+                question: "Banyak buah jeruk di dalam setiap keranjang adalah ....",
+                options: [
+                    "40 buah",
+                    "45 buah",
+                    "48 buah",
+                    "55 buah"
+                ],
+                answer: 1,
+                explanation: "Jumlah jeruk tiap keranjang = 360 ÷ 8 = <strong>45 buah</strong>."
+            },
+            // Soal 24: Mengurutkan 4 pecahan berpenyebut sama dari terbesar (C3)
+            {
+                no: 24,
+                elemen: "Bilangan • Membandingkan & Mengurutkan Pecahan",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80 text-center">
+                    <p class="text-sm text-slate-300 mb-2">Perhatikan empat bilangan pecahan berikut:</p>
+                    <div class="flex justify-center gap-3 font-display font-bold text-lg text-blue-300">
+                        <span class="px-3 py-1 bg-slate-800 rounded-lg">4/11</span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-lg">9/11</span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-lg">2/11</span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-lg">7/11</span>
+                    </div>
+                </div>`,
+                question: "Urutan pecahan di atas dari yang nilainya paling besar ke paling kecil adalah ....",
+                options: [
+                    "2/11 , 4/11 , 7/11 , 9/11",
+                    "9/11 , 7/11 , 4/11 , 2/11",
+                    "9/11 , 4/11 , 7/11 , 2/11",
+                    "7/11 , 9/11 , 4/11 , 2/11"
+                ],
+                answer: 1,
+                explanation: "Karena penyebutnya sudah sama (11), kita cukup mengurutkan pembilangnya dari yang terbesar: 9 > 7 > 4 > 2. Jadi urutannya: <strong>9/11 , 7/11 , 4/11 , 2/11</strong>."
+            },
+            // Soal 25: Pola bilangan rumpang baris ke-3 (C1)
+            {
+                no: 25,
+                elemen: "Aljabar • Pola Bilangan",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p class="text-sm text-slate-300 mb-2">Perhatikan tabel pola bilangan rumpang berikut:</p>
+                    <div class="space-y-2 font-display text-center text-base sm:text-lg">
+                        <div class="bg-slate-800/80 py-2 rounded-lg">Baris ke-1 : &nbsp; 5 , &nbsp; 10 , &nbsp; 15 , &nbsp; 20</div>
+                        <div class="bg-slate-800/80 py-2 rounded-lg">Baris ke-2 : &nbsp; 8 , &nbsp; 13 , &nbsp; 18 , &nbsp; 23</div>
+                        <div class="bg-purple-950/60 border border-purple-500/40 py-2 rounded-lg text-purple-200">Baris ke-3 : &nbsp; 11 , &nbsp; <strong>[ A ]</strong> , &nbsp; 21 , &nbsp; <strong>[ B ]</strong></div>
+                    </div>
+                </div>`,
+                question: "Bilangan yang tepat untuk menggantikan huruf [ A ] dan [ B ] pada baris ke-3 secara berturut-turut adalah ....",
+                options: [
+                    "15 dan 25",
+                    "16 dan 26",
+                    "16 dan 25",
+                    "17 dan 27"
+                ],
+                answer: 1,
+                explanation: "Setiap baris memiliki aturan pola ditambah 5 ke kanan (dan ditambah 3 ke bawah). Pada baris ke-3: 11 + 5 = <strong>16 (A)</strong>, lalu 16 + 5 = 21, dan 21 + 5 = <strong>26 (B)</strong>."
+            },
+            // Soal 26: Mengurutkan bilangan cacah dari terbesar berdasarkan cerita (C4)
+            {
+                no: 26,
+                elemen: "Bilangan • Membandingkan & Mengurutkan",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p>Selama 4 hari pameran buku, tercatat jumlah pengunjung sebagai berikut:</p>
+                    <ul class="list-disc list-inside mt-2 text-slate-300 space-y-1">
+                        <li>Hari Kamis: <strong>2.890</strong> pengunjung</li>
+                        <li>Hari Jumat: <strong>3.125</strong> pengunjung</li>
+                        <li>Hari Sabtu: <strong>3.410</strong> pengunjung</li>
+                        <li>Hari Minggu: <strong>3.152</strong> pengunjung</li>
+                    </ul>
+                </div>`,
+                question: "Urutan hari pameran dari yang jumlah pengunjungnya paling banyak ke paling sedikit adalah ....",
+                options: [
+                    "Sabtu, Minggu, Jumat, Kamis",
+                    "Sabtu, Jumat, Minggu, Kamis",
+                    "Minggu, Sabtu, Jumat, Kamis",
+                    "Kamis, Jumat, Minggu, Sabtu"
+                ],
+                answer: 0,
+                explanation: "Bandingkan jumlah pengunjung: 3.410 (Sabtu) > 3.152 (Minggu) > 3.125 (Jumat) > 2.890 (Kamis). Jadi urutannya: <strong>Sabtu, Minggu, Jumat, Kamis</strong>."
+            },
+            // Soal 27: Memerinci komposisi uang pecahan (C4)
+            {
+                no: 27,
+                elemen: "Bilangan • Komposisi & Dekomposisi",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p>Rafi memecahkan celengannya dan menghitung uang yang terkumpul sejumlah <strong>Rp7.800</strong>. Uang tersebut terdiri dari beberapa lembar uang kertas dan koin.</p>
+                </div>`,
+                question: "Rincian komposisi uang pecahan berikut yang jumlahnya tepat Rp7.800 adalah ....",
+                options: [
+                    "1 lembar Rp5.000 + 2 lembar Rp1.000 + 1 koin Rp500 + 2 koin Rp100",
+                    "1 lembar Rp5.000 + 1 lembar Rp2.000 + 1 koin Rp500 + 3 koin Rp100",
+                    "3 lembar Rp2.000 + 1 lembar Rp1.000 + 1 koin Rp500 + 1 koin Rp200",
+                    "1 lembar Rp5.000 + 2 lembar Rp2.000 + 3 koin Rp100"
+                ],
+                answer: 1,
+                explanation: "Mari kita hitung opsi B: Rp5.000 + Rp2.000 + Rp500 + (3 × Rp100) = Rp7.000 + Rp500 + Rp300 = <strong>Rp7.800</strong>."
+            },
+            // Soal 28: Menilai hasil perkalian dan pembagian (C5)
+            {
+                no: 28,
+                elemen: "Bilangan • Perkalian & Pembagian",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p>Bu Guru membagikan <strong>12 kotak pensil</strong> kepada kelompok belajar. Setiap kotak berisi <strong>15 batang pensil</strong>. Seluruh pensil tersebut kemudian dibagikan sama rata kepada <strong>9 anak</strong>.</p>
+                </div>`,
+                question: "Berapa batang pensil yang diterima oleh setiap anak?",
+                options: [
+                    "18 batang",
+                    "20 batang",
+                    "25 batang",
+                    "30 batang"
+                ],
+                answer: 1,
+                explanation: "Total pensil = 12 kotak × 15 batang = 180 batang. Dibagikan kepada 9 anak = 180 ÷ 9 = <strong>20 batang</strong> per anak."
+            },
+            // Soal 29: Mengurutkan pecahan desimal & persen dari terbesar (C3)
+            {
+                no: 29,
+                elemen: "Bilangan • Pecahan Desimal & Persen",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p>Dalam lomba ketangkasan, empat peserta memperoleh nilai ketepatan sasaran sebagai berikut: <strong>0,7</strong> ; <strong>75%</strong> ; <strong>0,65</strong> ; dan <strong>80%</strong>.</p>
+                </div>`,
+                question: "Urutan nilai ketepatan sasaran dari yang paling besar ke paling kecil adalah ....",
+                options: [
+                    "80% ; 75% ; 0,7 ; 0,65",
+                    "80% ; 0,7 ; 75% ; 0,65",
+                    "0,65 ; 0,7 ; 75% ; 80%",
+                    "75% ; 80% ; 0,65 ; 0,7"
+                ],
+                answer: 0,
+                explanation: "Ubah semua ke bentuk persen: 0,7 = 70%; 75% = 75%; 0,65 = 65%; 80% = 80%. Urutan dari terbesar ke terkecil: <strong>80% ; 75% ; 0,7 ; 0,65</strong>."
+            },
+            // Soal 30: Menentukan pola bilangan barisan tertentu (C3)
+            {
+                no: 30,
+                elemen: "Aljabar • Pola Bilangan Membesar",
+                stimulus: `<div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/80">
+                    <p>Sebuah roket latihan meluncur dengan kecepatan yang meningkat secara teratur setiap detiknya. Pada detik ke-1 kecepatannya <strong>15 m/detik</strong>, detik ke-2 menjadi <strong>23 m/detik</strong>, dan detik ke-3 menjadi <strong>31 m/detik</strong>.</p>
+                </div>`,
+                question: "Kecepatan roket tersebut pada detik ke-6 adalah ....",
+                options: [
+                    "47 m/detik",
+                    "55 m/detik",
+                    "63 m/detik",
+                    "71 m/detik"
+                ],
+                answer: 1,
+                explanation: "Pola kecepatan bertambah 8 m/detik setiap detik: Detik 1 = 15, Detik 2 = 23, Detik 3 = 31, Detik 4 = 39, Detik 5 = 47, Detik 6 = <strong>55 m/detik</strong>."
+            }
+        ];
+
+        // 3. State Aplikasi
+        let currentIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null); // Menyimpan indeks pilihan user (0-3)
+        let studentName = "Kadet Antariksa";
+
+        // 4. Fungsi Kontrol Layar & Navigasi
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            if (nameInput !== "") {
+                studentName = nameInput;
+            }
+            document.getElementById('home-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            
+            renderQuestion();
+            renderNavGrid();
+        }
+
+        function goHome() {
+            // Jika sedang di layar kuis dan sudah ada soal yang dijawab, tampilkan konfirmasi
+            const isQuizActive = !document.getElementById('quiz-screen').classList.contains('hidden');
+            const hasAnswered = userAnswers.some(ans => ans !== null);
+
+            if (isQuizActive && hasAnswered) {
+                toggleModal('home-confirm-modal');
+            } else {
+                confirmGoHome();
+            }
+        }
+
+        function confirmGoHome() {
+            document.getElementById('home-confirm-modal').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('home-screen').classList.remove('hidden');
+            
+            // Reset state
+            currentIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            updateLiveScore();
+        }
+
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.toggle('hidden');
+            if (modalId === 'nav-modal' && !modal.classList.contains('hidden')) {
+                renderNavGrid();
+            }
+        }
+
+        function toggleFullscreen() {
+            const icon = document.getElementById('fullscreen-icon');
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().then(() => {
+                    icon.classList.remove('fa-expand');
+                    icon.classList.add('fa-compress');
+                }).catch(err => {
+                    console.log("Fullscreen tidak didukung di browser/iframe ini:", err);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen().then(() => {
+                        icon.classList.remove('fa-compress');
+                        icon.classList.add('fa-expand');
+                    });
+                }
+            }
+        }
+
+        // 5. Render Soal & Logika Jawaban Langsung (Benar/Salah + Pembahasan)
+        function renderQuestion() {
+            const q = questions[currentIndex];
+            const userAnswer = userAnswers[currentIndex];
+
+            // Update header & progress
+            document.getElementById('current-q-num').textContent = q.no;
+            document.getElementById('q-category').textContent = q.elemen;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+
+            // Update Stimulus & Pertanyaan
+            document.getElementById('question-stimulus').innerHTML = q.stimulus;
+            document.getElementById('question-text').textContent = `${q.no}. ${q.question}`;
+
+            // Render Pilihan Ganda (A, B, C, D)
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                let btnClasses = "w-full text-left p-4 rounded-2xl border transition-all flex items-center gap-3.5 font-medium ";
+                let badgeClasses = "w-8 h-8 rounded-xl flex items-center justify-center font-display font-bold text-sm shrink-0 ";
+
+                if (userAnswer === null) {
+                    // Belum dijawab
+                    btnClasses += "bg-slate-800/70 hover:bg-purple-900/40 border-slate-700 hover:border-purple-400 text-slate-100 cursor-pointer active:scale-[0.99]";
+                    badgeClasses += "bg-slate-700 text-purple-300";
+                } else {
+                    // Sudah dijawab -> Kunci pilihan & beri warna Benar/Salah
+                    btn.disabled = true;
+                    if (idx === q.answer) {
+                        // Jawaban yang benar selalu hijau
+                        btnClasses += "bg-emerald-950/80 border-emerald-500 text-emerald-100 shadow-md shadow-emerald-900/30";
+                        badgeClasses += "bg-emerald-500 text-white";
+                    } else if (idx === userAnswer && userAnswer !== q.answer) {
+                        // Pilihan user yang salah berwarna merah
+                        btnClasses += "bg-rose-950/80 border-rose-500 text-rose-100";
+                        badgeClasses += "bg-rose-500 text-white";
+                    } else {
+                        // Opsi lain redup
+                        btnClasses += "bg-slate-900/40 border-slate-800 text-slate-500 opacity-60";
+                        badgeClasses += "bg-slate-800 text-slate-500";
+                    }
+                }
+
+                btn.className = btnClasses;
+                btn.innerHTML = `
+                    <span class="${badgeClasses}">${letters[idx]}</span>
+                    <span class="flex-grow text-sm sm:text-base">${optText}</span>
+                    ${userAnswer !== null && idx === q.answer ? '<i class="fa-solid fa-circle-check text-emerald-400 text-xl"></i>' : ''}
+                    ${userAnswer !== null && idx === userAnswer && userAnswer !== q.answer ? '<i class="fa-solid fa-circle-xmark text-rose-400 text-xl"></i>' : ''}
+                `;
+
+                if (userAnswer === null) {
+                    btn.onclick = () => selectAnswer(idx);
+                }
+
+                optionsContainer.appendChild(btn);
+            });
+
+            // Tampilkan Kotak Umpan Balik (Benar/Salah) & Pembahasan jika sudah dijawab
+            const feedbackBox = document.getElementById('feedback-box');
+            if (userAnswer !== null) {
+                const isCorrect = (userAnswer === q.answer);
+                feedbackBox.classList.remove('hidden', 'bg-emerald-950/60', 'border-emerald-500/50', 'bg-rose-950/60', 'border-rose-500/50');
+                
+                const iconDiv = document.getElementById('feedback-icon');
+                const titleEl = document.getElementById('feedback-title');
+
+                if (isCorrect) {
+                    feedbackBox.classList.add('bg-emerald-950/60', 'border-emerald-500/50');
+                    iconDiv.className = "w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white";
+                    iconDiv.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    titleEl.className = "font-display font-bold text-lg text-emerald-300";
+                    titleEl.textContent = "Hebat! Jawaban Kamu Benar!";
+                } else {
+                    feedbackBox.classList.add('bg-rose-950/60', 'border-rose-500/50');
+                    iconDiv.className = "w-8 h-8 rounded-full bg-rose-500 flex items-center justify-center text-white";
+                    iconDiv.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                    titleEl.className = "font-display font-bold text-lg text-rose-300";
+                    titleEl.textContent = `Kurang Tepat! Jawaban yang benar adalah ${letters[q.answer]}.`;
+                }
+
+                document.getElementById('explanation-text').innerHTML = q.explanation;
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            // Atur tombol Sebelumnya & Selanjutnya
+            document.getElementById('prev-btn').disabled = (currentIndex === 0);
+            const nextBtnText = document.getElementById('next-btn-text');
+            if (currentIndex === questions.length - 1) {
+                nextBtnText.textContent = "Selesai & Lihat Nilai";
+            } else {
+                nextBtnText.textContent = "Selanjutnya";
+            }
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (userAnswers[currentIndex] !== null) return; // Mencegah ubah jawaban setelah dijawab
+            userAnswers[currentIndex] = selectedIndex;
+            updateLiveScore();
+            renderQuestion();
+        }
+
+        function updateLiveScore() {
+            let correctCount = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans !== null && ans === questions[idx].answer) {
+                    correctCount++;
+                }
+            });
+            document.getElementById('live-score').textContent = correctCount;
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function jumpToQuestion(index) {
+            currentIndex = index;
+            toggleModal('nav-modal');
+            renderQuestion();
+        }
+
+        function renderNavGrid() {
+            const grid = document.getElementById('nav-grid');
+            grid.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                const ans = userAnswers[idx];
+                let style = "p-2.5 rounded-xl font-display font-bold text-sm border transition ";
+
+                if (ans === null) {
+                    style += "bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700";
+                } else if (ans === q.answer) {
+                    style += "bg-emerald-600/80 border-emerald-400 text-white";
+                } else {
+                    style += "bg-rose-600/80 border-rose-400 text-white";
+                }
+
+                if (idx === currentIndex) {
+                    style += " ring-2 ring-purple-400 ring-offset-2 ring-offset-slate-900";
+                }
+
+                btn.className = style;
+                btn.textContent = q.no;
+                btn.onclick = () => jumpToQuestion(idx);
+                grid.appendChild(btn);
+            });
+        }
+
+        // 6. Layar Hasil Akhir
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            let correct = 0;
+            let wrong = 0;
+
+            userAnswers.forEach((ans, idx) => {
+                if (ans === questions[idx].answer) {
+                    correct++;
+                } else {
+                    wrong++;
+                }
+            });
+
+            const score = Math.round((correct / questions.length) * 100);
+
+            document.getElementById('result-student-name').textContent = studentName;
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('total-correct').textContent = correct;
+            document.getElementById('total-wrong').textContent = wrong;
+
+            const msgEl = document.getElementById('result-message');
+            if (score >= 90) {
+                msgEl.textContent = "Luar Biasa! Kamu adalah Komandan Galaksi Matematika! Pertahankan prestasimu!";
+            } else if (score >= 75) {
+                msgEl.textContent = "Kerja Bagus, Kadet! Pemahaman matematikamu sudah sangat baik, terus berlatih!";
+            } else {
+                msgEl.textContent = "Tetap Semangat! Pelajari kembali pembahasan pada setiap soal agar misi berikutnya lebih sukses!";
+            }
+        }
+
+        function reviewQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            currentIndex = 0;
+            renderQuestion();
+        }
+
+        function restartQuiz() {
+            currentIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            updateLiveScore();
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            renderQuestion();
+        }
+    </script>
+</body>
+</html>
